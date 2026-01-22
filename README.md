@@ -76,3 +76,91 @@ Dieses Repository demonstriert Techniken zur browserbasierten Änderungs­erkenn
 Die Nutzung erfolgt auf eigene Verantwortung.  
 Die Nutzungsbedingungen der jeweils überwachten Plattform sind einzuhalten.
 
+
+---
+
+## Usage
+
+Kurze Anleitung zur Nutzung des Tools.  
+Diese Sektion beschreibt **nur den Start und Betrieb**, nicht die Einrichtung oder interne Implementierung.
+
+---
+
+### 1. Ziel-URL festlegen
+
+Die Ziel-URL ist die Seite, die **nach dem Login** im Browser angezeigt wird und überwacht werden soll  
+(z. B. eine eingeloggte Detail- oder Zweitmarkt-Seite).
+
+---
+
+### 2. Sichtbar starten (Initialer Start / Kontrolle)
+
+    ./run.sh --show "ZIEL_URL"
+
+- startet einen sichtbaren Browser
+- ermöglicht Login
+- erlaubt zu prüfen, ob die korrekte Seite geladen wird
+- empfohlen beim ersten Start oder nach Ablauf der Session
+
+Beenden mit:
+
+    Ctrl + C
+
+---
+
+### 3. Unsichtbar starten (Normalbetrieb)
+
+    ./run.sh "ZIEL_URL"
+
+- läuft ohne sichtbares Browser-Fenster
+- nutzt eine gespeicherte Login-Session
+- sendet Benachrichtigungen bei relevanten Seitenänderungen
+
+---
+
+### 4. Start über Shell-Alias (optional)
+
+Falls ein Alias eingerichtet ist, kann das Tool direkt so gestartet werden:
+
+    union "ZIEL_URL"
+
+Oder sichtbar:
+
+    union --show "ZIEL_URL"
+
+---
+
+### 5. Hintergrundbetrieb
+
+Für längeres Monitoring kann das Tool im Hintergrund ausgeführt werden:
+
+    nohup union "ZIEL_URL" > monitor.log 2>&1 &
+
+- läuft weiter, auch wenn das Terminal geschlossen wird
+- geeignet für längeren Betrieb oder gesperrten Bildschirm
+
+---
+
+### 6. Beenden des Hintergrundprozesses
+
+Prozess-ID ermitteln:
+
+    ps aux | grep union_ticket_monitor.py
+
+Prozess beenden:
+
+    kill <PID>
+
+---
+
+### 7. Login-Session erneuern
+
+Falls eine neue Anmeldung erforderlich ist:
+
+    rm -rf ~/union-monitor-profile
+
+Danach erneut sichtbar starten:
+
+    ./run.sh --show "ZIEL_URL"
+
+---
